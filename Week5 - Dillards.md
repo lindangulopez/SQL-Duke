@@ -369,7 +369,6 @@ s.state,
 s.msa_income,
 SUM(sub.total_revenue)/SUM(sub.num_dates) AS avg_daily_revenue
 FROM store_msa s 
-	JOIN (
 		SELECT 
 		store,
 		EXTRACT (year FROM saledate) AS year_num,
@@ -379,7 +378,6 @@ FROM store_msa s
 		(CASE 
 			WHEN (year_num=2005 AND month_num=8) THEN 'cannot' ELSE 'can' 
 			END) As can_use_anot
-		FROM trnsact 
 		WHERE stype='p' AND can_use_anot='can'
 		GROUP BY year_num, month_num, store
 		HAVING num_dates >= 20
@@ -397,6 +395,22 @@ Overall pretty similar to Qn 5.
 | ---- | ----- | ----------------- |
 | SPANISH FORT | AL |  17884.08
 | MCALLEN | TX | 56601.99
+
+
+
+Dr Jana's tip: 
+```sql
+SELECT 
+DISTINCT top3.sku, top3.city, top3.state,
+FROM trnsact t JOIN strinfo s
+ON t.store = s.store
+ORDER BY t.sprice, DESC) top3;
+
+| SKU          | CITY       | STATE | 
+| ------------ | ---------- | ----- |
+| 3733090      | PLANO      |  TX
+| 6200173      | DALLAS     |  TX
+```
 
 ### Exercise 7: 
 
