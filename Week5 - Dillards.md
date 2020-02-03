@@ -398,19 +398,6 @@ Overall pretty similar to Qn 5.
 
 
 
-Dr Jana's tip: 
-```sql
-SELECT 
-DISTINCT top3.sku, top3.city, top3.state,
-FROM trnsact t JOIN strinfo s
-ON t.store = s.store
-ORDER BY t.sprice, DESC) top3;
-
-| SKU          | CITY       | STATE | 
-| ------------ | ---------- | ----- |
-| 3733090      | PLANO      |  TX
-| 6200173      | DALLAS     |  TX
-```
 
 ### Exercise 7: 
 
